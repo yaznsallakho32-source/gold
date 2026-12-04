@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Goldfluss</title>
+<title>Gold River: Mine Tycoon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
@@ -137,7 +137,7 @@ button:disabled{box-shadow:none}
 <body>
 <div id="app">
 <header>
- <h1 id="ttl">Goldfluss</h1>
+ <h1 id="ttl">Gold River: Mine Tycoon</h1>
  <div class="hud">
   <span class="chip"><img class="ci" data-ic="coin" alt="">Geld <b id="hM">0 €</b></span>
   <span class="chip"><img class="ci" data-ic="bucket" alt="">Ladung <b id="hB">0/10</b></span>
@@ -223,8 +223,8 @@ const mkRE=D=>new RegExp(Object.keys(D).sort((a,b)=>b.length-a.length).map(k=>k.
 const DICT={en:EN,ar:AR},RES={};
 const tr=s=>{if(LANG==='de'||s==null||s==='')return s;const D=DICT[LANG];const re=RES[LANG]||(RES[LANG]=mkRE(D));return String(s).replace(re,m=>D[m]??m)};
 const LNAME={de:'Deutsch',en:'English',ar:'العربية'};
-const DYN=new Set(['bSnd2','bMus2','langBody','bonusBody','hRush','adLeft','tBonus','saveInd','rideHint','vilBody','tailorBody','bRide','tRide','hEv','machBody','zoneL','invBody','ordL','hA','shopBody','buildBody','homeBody','craftBody','homeT','hIr','hJ','bbar','toast','gN','gT','hM','hB','hG','hS','hK','hP','hT','bSnd','bMus','bNew','bLang']);
-function applyLang(){LOC=LOCS[LANG];document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.title=tr('Goldfluss');
+const DYN=new Set(['ttl','bSnd2','bMus2','langBody','bonusBody','hRush','adLeft','tBonus','saveInd','rideHint','vilBody','tailorBody','bRide','tRide','hEv','machBody','zoneL','invBody','ordL','hA','shopBody','buildBody','homeBody','craftBody','homeT','hIr','hJ','bbar','toast','gN','gT','hM','hB','hG','hS','hK','hP','hT','bSnd','bMus','bNew','bLang']);
+function applyLang(){LOC=LOCS[LANG];document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.title='Gold River: Mine Tycoon';
  const walk=el=>{for(const n of el.childNodes){if(n.nodeType===3){if(n.__de===undefined)n.__de=n.nodeValue;n.nodeValue=tr(n.__de)}else if(n.nodeType===1&&n.tagName!=='SCRIPT'&&!DYN.has(n.id))walk(n)}};walk(document.body);
  $('bLang').textContent='🌐 '+LNAME[LANG];document.querySelectorAll('#langBody [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));$('bNew').textContent=tr('Neu starten');for(const k in hudC)delete hudC[k];
  if(typeof setSnd==='function'){setSnd(AU.on);setMus(MU.on)}if($('mShop').classList.contains('on'))renderShop()}
